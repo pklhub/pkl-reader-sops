@@ -50,3 +50,5 @@ Run `go test ./...` from the checkout. The integration test requires `pkl`, `sop
 ## Releasing
 
 Push a semantic-version tag such as `v0.1.0` to run the release workflow. After the tests pass, GoReleaser publishes the archives and checksums to GitHub Releases.
+
+After publishing the GitHub release, the workflow updates the version, URLs, and SHA-256 checksums in the [Homebrew tap](https://github.com/pklhub/homebrew-pkl-reader-sops). The tap's `main` branch must contain `Formula/pkl-reader-sops.rb`. Set the `HOMEBREW_TAP_TOKEN` Actions secret in this repository to a fine-grained GitHub token with **Contents: Read and write** access to the tap. The token must be allowed to push to the tap's `main` branch.
