@@ -4,7 +4,11 @@ A Pkl external resource reader for local [SOPS](https://getsops.io/) files.
 
 ## Install
 
-Requires Go 1.22.1 or later to build, Pkl 0.27 or later, and the SOPS CLI with the `decrypt` subcommand on `PATH`. Configure decryption keys for SOPS as you would for a direct CLI invocation.
+Download the archive for your platform from [GitHub Releases](https://github.com/pklhub/pkl-reader-sops/releases). Releases include macOS (`Darwin`) and Linux builds for `x86_64` (amd64) and `arm64`, plus SHA-256 checksums. Extract `pkl-reader-sops` and place it on `PATH`.
+
+The reader requires Pkl 0.27 or later and the SOPS CLI with the `decrypt` subcommand on `PATH`. Configure decryption keys for SOPS as you would for a direct CLI invocation.
+
+To build from a checkout, run the following with Go 1.22.1 or later.
 
 ```sh
 go install .
@@ -42,3 +46,7 @@ With no fragment, the resource contains the decrypted file in its original forma
 ## Tests
 
 Run `go test ./...` from the checkout. The integration test requires `pkl`, `sops`, and `age-keygen` on `PATH` and generates a temporary key and encrypted fixture. Run `go test -short ./...` to run only the unit tests.
+
+## Releasing
+
+Push a semantic-version tag such as `v0.1.0` to run the release workflow. After the tests pass, GoReleaser publishes the archives and checksums to GitHub Releases.
