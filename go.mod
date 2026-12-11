@@ -1,8 +1,8 @@
 module github.com/pklhub/pkl-reader-sops
 
-go 1.22.1
+go 1.24.0
 
-require github.com/apple/pkl-go v0.9.0
+require github.com/apple/pkl-go v0.14.0
 
 require (
 	github.com/vmihailenco/msgpack/v5 v5.4.1 // indirect
